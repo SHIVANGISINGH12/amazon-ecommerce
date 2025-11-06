@@ -1,0 +1,11 @@
+.container{
+    border: 1px solid red;
+    min-height: 100vh;
+    min-width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Courier New', Courier, monospace;
+    color:rgb(106, 103, 103) ;
+    font-size: 1rem;
+}

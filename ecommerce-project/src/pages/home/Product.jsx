@@ -1,6 +1,7 @@
 import axios from "axios";
 import { useState } from "react";
 import { formatMoney } from "../../utils/money";
+import checkmark from '../../assets/images/icons/checkmark.png'
 
 export function Product({ product, loadCart }) {
     const [quantity, setQuantity] = useState(1);
@@ -66,7 +67,7 @@ export function Product({ product, loadCart }) {
             <div className="product-spacer"></div>
 
             <div className="added-to-cart">
-                <img src="images/icons/checkmark.png" />
+                <img src={checkmark}/>
                 Added
             </div>
 
