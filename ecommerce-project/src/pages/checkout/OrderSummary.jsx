@@ -1,20 +1,20 @@
-import dayjs from "dayjs";
-import { formatMoney } from "../../utils/money";
 import { DeliveryOptions } from "./DeliveryOptions";
 import axios from 'axios';
+import { CartItemDetails } from "./CartItemDetails";
+import { DeliveryDate } from "./DeliveryDate";
 
 export function OrderSummary({ cart, deliveryOptions, loadCart }) {
     return (
         <div className="order-summary">
             {deliveryOptions.length > 0 &&
                 cart.map((cartItem) => {
-                    const selectedDeliveryOption = deliveryOptions.find(
-                        (deliveryOption) => {
-                            return (
-                                deliveryOption.id === cartItem.deliveryOptionId
-                            );
-                        }
-                    );
+                    // const selectedDeliveryOption = deliveryOptions.find(
+                    //     (deliveryOption) => {
+                    //         return (
+                    //             deliveryOption.id === cartItem.deliveryOptionId
+                    //         );
+                    //     }
+                    // );
 
                     const deleteCartItem = async () => {
                         await axios.delete(`/api/cart-items/${cartItem.productId}`);
@@ -25,18 +25,20 @@ export function OrderSummary({ cart, deliveryOptions, loadCart }) {
                             key={cartItem.productId}
                             className="cart-item-container"
                         >
-                            <div className="delivery-date">
+                            {/* <div className="delivery-date">
                                 Delivery date:{" "}
                                 {dayjs(
                                     selectedDeliveryOption.estimatedDeliveryTimeMs
                                 ).format("dddd, MMMM D")}
-                            </div>
+                            </div> */}
+
+                            <DeliveryDate cartItem={cartItem} deliveryOptions={deliveryOptions}/>
 
                             <div className="cart-item-details-grid">
-                                <img
+                                {/* <img
                                     className="product-image"
                                     src={cartItem.product.image}
-                                />
+                                ></img>
 
                                 <div className="cart-item-details">
                                     <div className="product-name">
@@ -61,7 +63,8 @@ export function OrderSummary({ cart, deliveryOptions, loadCart }) {
                                             Delete
                                         </span>
                                     </div>
-                                </div>
+                                </div> */}
+                                <CartItemDetails cartItem={cartItem} deleteCartItem={deleteCartItem}/>
 
                                 <DeliveryOptions
                                     cartItem={cartItem}

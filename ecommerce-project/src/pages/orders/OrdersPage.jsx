@@ -1,19 +1,27 @@
 import axios from "axios";
-import dayjs from "dayjs";
 import { useState, useEffect, Fragment } from "react";
 import { Header } from "../../components/Header";
-import { formatMoney } from "../../utils/money";
-import { Link } from "react-router";
 import "./OrdersPage.css";
-import buyAgain from "../../assets/images/icons/buy-again.png";
+import { OrdersGrid } from "./OrdersGrid";
+// import buyAgain from "../../assets/images/icons/buy-again.png";
+// import dayjs from "dayjs";
+// import { formatMoney } from "../../utils/money";
+// import { Link } from "react-router";
 
 export function OrdersPage({ cart }) {
     const [orders, setOrders] = useState([]);
 
     useEffect(() => {
-        axios.get("/api/orders?expand=products").then((response) => {
+        // axios.get("/api/orders?expand=products").then((response) => {
+        //     setOrders(response.data);
+        // });
+
+        async function fetchData() {
+            let response = await axios.get("/api/orders?expand=products");
             setOrders(response.data);
-        });
+        }
+
+        fetchData();
     }, []);
 
     return (
@@ -25,7 +33,7 @@ export function OrdersPage({ cart }) {
             <div className="orders-page">
                 <div className="page-title">Your Orders</div>
 
-                <div className="orders-grid">
+                {/* <div className="orders-grid">
                     {orders.map((order) => {
                         return (
                             <div key={order.id} className="order-container">
@@ -117,7 +125,9 @@ export function OrdersPage({ cart }) {
                             </div>
                         );
                     })}
-                </div>
+                </div> */}
+
+                <OrdersGrid orders={orders} />
             </div>
         </>
     );
