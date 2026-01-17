@@ -5,7 +5,7 @@ import { Fragment } from "react";
 import { OrderHeader } from "./OrderHeader";
 import { OrderDetailsGrid } from "./OrderDetailsGrid";
 
-export function OrdersGrid({ orders }) {
+export function OrdersGrid({ orders, loadCart }) {
     return (
         <div className="orders-grid">
             {orders.map((order) => {
@@ -41,7 +41,7 @@ export function OrdersGrid({ orders }) {
                             </div>
                         </div> */}
 
-                        <OrderHeader order={order}/>
+                        <OrderHeader order={order} />
 
                         {/* <div className="order-details-grid">
                             {order.products.map((orderProduct) => {
@@ -88,8 +88,8 @@ export function OrdersGrid({ orders }) {
                                 );
                             })}
                         </div> */}
-                        
-                        <OrderDetailsGrid order={order}/>
+
+                        <OrderDetailsGrid order={order} loadCart={loadCart}/>
                     </div>
                 );
             })}

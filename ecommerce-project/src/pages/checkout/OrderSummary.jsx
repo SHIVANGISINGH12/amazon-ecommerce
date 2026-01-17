@@ -1,5 +1,5 @@
 import { DeliveryOptions } from "./DeliveryOptions";
-import axios from 'axios';
+import axios from "axios";
 import { CartItemDetails } from "./CartItemDetails";
 import { DeliveryDate } from "./DeliveryDate";
 
@@ -17,9 +17,11 @@ export function OrderSummary({ cart, deliveryOptions, loadCart }) {
                     // );
 
                     const deleteCartItem = async () => {
-                        await axios.delete(`/api/cart-items/${cartItem.productId}`);
+                        await axios.delete(
+                            `/api/cart-items/${cartItem.productId}`,
+                        );
                         await loadCart();
-                    }
+                    };
                     return (
                         <div
                             key={cartItem.productId}
@@ -32,7 +34,10 @@ export function OrderSummary({ cart, deliveryOptions, loadCart }) {
                                 ).format("dddd, MMMM D")}
                             </div> */}
 
-                            <DeliveryDate cartItem={cartItem} deliveryOptions={deliveryOptions}/>
+                            <DeliveryDate
+                                cartItem={cartItem}
+                                deliveryOptions={deliveryOptions}
+                            />
 
                             <div className="cart-item-details-grid">
                                 {/* <img
@@ -64,7 +69,11 @@ export function OrderSummary({ cart, deliveryOptions, loadCart }) {
                                         </span>
                                     </div>
                                 </div> */}
-                                <CartItemDetails cartItem={cartItem} deleteCartItem={deleteCartItem}/>
+                                <CartItemDetails
+                                    cartItem={cartItem}
+                                    deleteCartItem={deleteCartItem}
+                                    loadCart = {loadCart}
+                                />
 
                                 <DeliveryOptions
                                     cartItem={cartItem}

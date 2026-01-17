@@ -8,7 +8,7 @@ import { OrdersGrid } from "./OrdersGrid";
 // import { formatMoney } from "../../utils/money";
 // import { Link } from "react-router";
 
-export function OrdersPage({ cart }) {
+export function OrdersPage({ cart, loadCart }) {
     const [orders, setOrders] = useState([]);
 
     useEffect(() => {
@@ -127,7 +127,7 @@ export function OrdersPage({ cart }) {
                     })}
                 </div> */}
 
-                <OrdersGrid orders={orders} />
+                <OrdersGrid orders={orders} loadCart={loadCart}/>
             </div>
         </>
     );

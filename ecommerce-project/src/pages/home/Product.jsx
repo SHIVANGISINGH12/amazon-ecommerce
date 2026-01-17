@@ -1,17 +1,25 @@
 import axios from "axios";
 import { useState } from "react";
 import { formatMoney } from "../../utils/money";
-import checkmark from '../../assets/images/icons/checkmark.png'
+import checkmark from "../../assets/images/icons/checkmark.png";
 
 export function Product({ product, loadCart }) {
     const [quantity, setQuantity] = useState(1);
+    const [showAddedMessage, setShowAddedMessage] = useState(false);
 
     const addToCart = async () => {
         await axios.post("/api/cart-items", {
             productId: product.id,
             quantity,
         });
+        
         await loadCart();
+
+        setShowAddedMessage(true);
+
+        setTimeout(() => {
+            setShowAddedMessage(false);
+        }, 2000);
     };
 
     const selectQuantity = (event) => {
@@ -22,7 +30,11 @@ export function Product({ product, loadCart }) {
     return (
         <div className="product-container">
             <div className="product-image-container">
-                <img className="product-image" data-testid="product-image" src={product.image} />
+                <img
+                    className="product-image"
+                    data-testid="product-image"
+                    src={product.image}
+                />
             </div>
 
             <div className="product-name limit-text-to-2-lines">
@@ -47,10 +59,7 @@ export function Product({ product, loadCart }) {
             </div>
 
             <div className="product-quantity-container">
-                <select
-                    value={quantity}
-                    onChange={selectQuantity}
-                >
+                <select value={quantity} onChange={selectQuantity}>
                     <option value="1">1</option>
                     <option value="2">2</option>
                     <option value="3">3</option>
@@ -66,14 +75,17 @@ export function Product({ product, loadCart }) {
 
             <div className="product-spacer"></div>
 
-            <div className="added-to-cart">
-                <img src={checkmark}/>
+            <div
+                className="added-to-cart"
+                style={{ opacity: showAddedMessage ? 1 : 0 }}
+            >
+                <img src={checkmark} />
                 Added
             </div>
 
             <button
                 className="add-to-cart-button button-primary"
-                data-testid = "add-to-cart-button"
+                data-testid="add-to-cart-button"
                 onClick={addToCart}
             >
                 Add to Cart

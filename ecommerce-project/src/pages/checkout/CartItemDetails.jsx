@@ -1,6 +1,39 @@
+import { useState } from "react";
 import { formatMoney } from "../../utils/money";
+import axios from "axios";
 
-export function CartItemDetails({cartItem, deleteCartItem}) {
+export function CartItemDetails({ cartItem, deleteCartItem, loadCart }) {
+    const [isUpdatingQuantity, setIsUpdatingQuantity] = useState(false);
+    const [quantity, setQuantity] = useState(cartItem.quantity);
+
+    const updateQuantityInput = (event) => {
+        setQuantity(event.target.value);
+    };
+
+    const updateQuantity = async () => {
+        if (isUpdatingQuantity === true) {
+            await axios.put(`/api/cart-items/${cartItem.productId}`, {
+                quantity: Number(quantity),
+            });
+
+            await loadCart();
+            setIsUpdatingQuantity(false);
+        } else {
+            setIsUpdatingQuantity(true);
+        }
+    };
+
+    const handleQuantityKeyDown = (event) => {
+        if (event.key === "Enter") {
+            updateQuantity();
+        }
+
+        if (event.key === "Escape") {
+            setQuantity(cartItem.quantity);
+            isUpdatingQuantity(false);
+        }
+    };
+
     return (
         <>
             <img className="product-image" src={cartItem.product.image}></img>
@@ -13,11 +46,24 @@ export function CartItemDetails({cartItem, deleteCartItem}) {
                 <div className="product-quantity">
                     <span>
                         Quantity:{" "}
-                        <span className="quantity-label">
-                            {cartItem.quantity}
-                        </span>
+                        {isUpdatingQuantity ? (
+                            <input
+                                type="text"
+                                className="quantity-textbox"
+                                value={quantity}
+                                onChange={updateQuantityInput}
+                                onKeyDown={handleQuantityKeyDown}
+                            />
+                        ) : (
+                            <span className="quantity-label">
+                                {cartItem.quantity}
+                            </span>
+                        )}
                     </span>
-                    <span className="update-quantity-link link-primary">
+                    <span
+                        className="update-quantity-link link-primary"
+                        onClick={updateQuantity}
+                    >
                         Update
                     </span>
                     <span
