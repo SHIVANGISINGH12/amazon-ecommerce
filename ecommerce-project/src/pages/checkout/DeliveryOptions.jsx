@@ -1,9 +1,8 @@
 import { formatMoney } from "../../utils/money";
-import axios from 'axios';
+import axios from "axios";
 import dayjs from "dayjs";
 
-
-export function DeliveryOptions({deliveryOptions, cartItem, loadCart}) {
+export function DeliveryOptions({ deliveryOptions, cartItem, loadCart }) {
     return (
         <div className="delivery-options">
             <div className="delivery-options-title">
@@ -14,19 +13,23 @@ export function DeliveryOptions({deliveryOptions, cartItem, loadCart}) {
 
                 if (deliveryOption.priceCents > 0) {
                     priceString = `${formatMoney(
-                        deliveryOption.priceCents
+                        deliveryOption.priceCents,
                     )} - Shipping`;
                 }
 
                 const updateDeliveryOption = async () => {
                     await axios.put(`/api/cart-items/${cartItem.productId}`, {
-                        deliveryOptionId: deliveryOption.id
+                        deliveryOptionId: deliveryOption.id,
                     });
                     await loadCart();
                 };
 
                 return (
-                    <div key={deliveryOption.id} className="delivery-option" onClick={updateDeliveryOption}>
+                    <div
+                        key={deliveryOption.id}
+                        className="delivery-option"
+                        onClick={updateDeliveryOption}
+                    >
                         <input
                             type="radio"
                             checked={
@@ -39,7 +42,7 @@ export function DeliveryOptions({deliveryOptions, cartItem, loadCart}) {
                         <div>
                             <div className="delivery-option-date">
                                 {dayjs(
-                                    deliveryOption.estimatedDeliveryTimeMs
+                                    deliveryOption.estimatedDeliveryTimeMs,
                                 ).format("dddd, MMMM D")}
                             </div>
                             <div className="delivery-option-price">

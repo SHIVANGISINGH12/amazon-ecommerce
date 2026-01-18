@@ -16,10 +16,6 @@ export function CheckoutPage({ cart, loadCart }) {
             );
 
             setDeliveryOptions(response.data);
-
-            // response = await axios.get("/api/payment-summary");
-
-            // setPaymentSummary(response.data);
         };
         fetchCheckoutData();
     }, []);
@@ -27,10 +23,6 @@ export function CheckoutPage({ cart, loadCart }) {
     useEffect(() => {
         const fetchPaymentSummary = async () => {
             const response = await axios.get("/api/payment-summary");
-
-            // setDeliveryOptions(response.data);
-
-            // response = await axios.get("/api/payment-summary");
 
             setPaymentSummary(response.data);
         };

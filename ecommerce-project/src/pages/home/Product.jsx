@@ -12,7 +12,7 @@ export function Product({ product, loadCart }) {
             productId: product.id,
             quantity,
         });
-        
+
         await loadCart();
 
         setShowAddedMessage(true);
@@ -45,7 +45,7 @@ export function Product({ product, loadCart }) {
                 <img
                     className="product-rating-stars"
                     data-testid="product-rating-stars-image"
-                    src={`images/ratings/rating-${
+                    src={`images/ratings-yellow/rating-${
                         product.rating.stars * 10
                     }.png`}
                 />

@@ -79,6 +79,10 @@
   border-top-right-radius: 0;
   border-bottom-right-radius: 0;
 }
+.header .search-bar:focus{
+  border: none;
+  outline: none;
+}
 
 .header .search-button {
   background-color: rgb(254, 189, 105);

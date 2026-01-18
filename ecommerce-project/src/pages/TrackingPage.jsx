@@ -12,7 +12,7 @@ export function TrackingPage({ cart }) {
     useEffect(() => {
         const fetchTrackingData = async () => {
             const response = await axios.get(
-                `/api/orders/${orderId}?expand=products`
+                `/api/orders/${orderId}?expand=products`,
             );
             setOrder(response.data);
         };
@@ -63,7 +63,7 @@ export function TrackingPage({ cart }) {
                             ? "Delivered on "
                             : "Arriving on "}
                         {dayjs(orderProduct.estimatedDeliveryTimeMs).format(
-                            "dddd, MMMM D"
+                            "dddd, MMMM D",
                         )}
                     </div>
 

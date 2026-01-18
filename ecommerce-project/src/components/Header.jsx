@@ -8,7 +8,6 @@ import { useState } from "react";
 
 export function Header({ cart }) {
     const navigate = useNavigate();
-    // const [search, setSearch] = useState("");
     const [searchParams] = useSearchParams();
     let totalQuantity = 0;
 
@@ -26,9 +25,9 @@ export function Header({ cart }) {
     };
 
     const handleKeyDown = (event) => {
-      if(event.key === 'Enter'){
-        searchProducts();
-      }
+        if (event.key === "Enter") {
+            searchProducts();
+        }
     };
 
     cart.forEach((cartItem) => {

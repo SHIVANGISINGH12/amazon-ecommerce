@@ -1,10 +1,10 @@
-import './CheckoutHeader.css';
+import "./CheckoutHeader.css";
 import { Link } from "react-router";
 import mobileLogo from "../../assets/images/mobile-logo.png";
 import logo from "../../assets/images/logo.png";
 import checkoutLock from "../../assets/images/icons/checkout-lock-icon.png";
 
-export function CheckoutHeader({cart}) {
+export function CheckoutHeader({ cart }) {
     let totalQuantity = 0;
     cart.forEach((cartItem) => {
         totalQuantity += cartItem.quantity;
@@ -16,10 +16,7 @@ export function CheckoutHeader({cart}) {
                 <div className="checkout-header-left-section">
                     <Link to="/">
                         <img className="logo" src={logo} />
-                        <img
-                            className="mobile-logo"
-                            src={mobileLogo}
-                        />
+                        <img className="mobile-logo" src={mobileLogo} />
                     </Link>
                 </div>
 

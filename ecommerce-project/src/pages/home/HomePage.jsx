@@ -12,7 +12,6 @@ export function HomePage({ cart, loadCart }) {
 
     useEffect(() => {
         const getHomeData = async () => {
-
             const urlPath = search
                 ? `/api/products?search=${search}`
                 : `/api/products`;
